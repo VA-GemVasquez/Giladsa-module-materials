@@ -260,10 +260,10 @@ export default function Modules({ showToast }) {
           <button type="button" onClick={openAddForm} className="btn-link">Add the first level</button>
         </p>
       ) : (
-        <RevealBlock className="content-fade-in">
+        <div className="content-fade-in">
           <ul role="list" className="card-grid">
-            {modules.map(mod => (
-              <li key={mod.id}>
+            {modules.map((mod, idx) => (
+              <RevealBlock key={mod.id} as="li" delay={Math.min(idx, 5) * 60}>
                 <article className="syllabus-card">
                   {/* Cover band — 64px serif numeral, no badge */}
                   <div className="syllabus-card-cover">
@@ -328,10 +328,10 @@ export default function Modules({ showToast }) {
                     </div>
                   </div>
                 </article>
-              </li>
+              </RevealBlock>
             ))}
           </ul>
-        </RevealBlock>
+        </div>
       )}
 
       <ConfirmDialog

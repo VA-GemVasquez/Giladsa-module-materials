@@ -14,8 +14,7 @@ export default function LessonCard({ lesson, onDeleteClick }) {
     : `LEVEL ${lesson.level_number}`;
 
   return (
-    <li>
-      <article className="syllabus-card">
+    <article className="syllabus-card">
         {/* 1. Cover band */}
         <div className="syllabus-card-cover">
           {lesson.cover_image ? (
@@ -142,9 +141,8 @@ export default function LessonCard({ lesson, onDeleteClick }) {
             >
               Delete
             </button>
-          </div>
         </div>
-      </article>
-    </li>
+      </div>
+    </article>
   );
 }

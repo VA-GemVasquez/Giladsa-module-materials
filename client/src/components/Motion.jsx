@@ -112,8 +112,12 @@ export function LogoPreloader() {
 /**
  * RevealBlock — fades content up from 24px with a slight scale
  * as it enters the viewport, firing once at 30% visible.
+ *
+ * Props:
+ *   delay  {number}  Optional stagger delay in milliseconds (applied as transition-delay).
+ *   as     {string}  Optional HTML tag to render (default: 'div').
  */
-export function RevealBlock({ children, style, className = '' }) {
+export function RevealBlock({ children, style, className = '', delay = 0, as: Tag = 'div' }) {
   const ref = useRef(null);
   const [revealed, setRevealed] = useState(() => {
     if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -148,13 +152,13 @@ export function RevealBlock({ children, style, className = '' }) {
   }, [revealed]);
 
   return (
-    <div
+    <Tag
       ref={ref}
       className={`reveal-block ${revealed ? 'reveal-visible' : ''} ${className}`.trim()}
-      style={style}
+      style={{ transitionDelay: delay ? `${delay}ms` : undefined, ...style }}
     >
       {children}
-    </div>
+    </Tag>
   );
 }
 

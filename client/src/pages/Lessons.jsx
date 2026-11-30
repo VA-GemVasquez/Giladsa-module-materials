@@ -13,7 +13,6 @@ import Loading from '../components/Loading';
 import EmptyState from '../components/EmptyState';
 import ConfirmDialog from '../components/ConfirmDialog';
 import { InlinePageHeader } from '../components/SyllabusUI';
-import { RevealBlock } from '../components/Motion';
 
 export default function Lessons({ showToast }) {
   const [searchParams] = useSearchParams();
@@ -115,12 +114,12 @@ export default function Lessons({ showToast }) {
           <EmptyState description="No lessons yet. Create the first one." actionLabel="Create lesson" actionTo="/lessons/add" />
         )
       ) : (
-        <RevealBlock className="content-fade-in">
+        <div className="content-fade-in">
           <LessonList lessons={lessons} onDeleteClick={setLessonToDelete} />
           <div style={{ marginTop: 24 }}>
             <Pagination page={pagination.page} totalPages={pagination.totalPages} total={pagination.total} onPageChange={setPage} />
           </div>
-        </RevealBlock>
+        </div>
       )}
 
       <ConfirmDialog
