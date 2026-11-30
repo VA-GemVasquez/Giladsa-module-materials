@@ -1,0 +1,609 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    /* Giladsa Blue Palette Tokens */
+    --paper:        #F3F8FD;
+    --paper-raised: #FFFFFF;
+    --row-hover:    #E4EEF7;
+    --hairline:     #D3E3F0;
+    --ink:          #172033;
+    --ink-muted:    #5B6B85;
+    --ink-faint:    #A8B4C6;
+    --primary:      #1F4FA3;
+    --primary-dark: #173A7A;
+    --bright:       #1FA0DC;
+    --bright-text:  #0E7FB8;
+    --success:      #2C7A7B;
+    --success-bg:   #EAF4F3;
+    --deep:         #10244F;
+
+    /* Type tokens */
+    --font-serif: 'Newsreader', Georgia, serif;
+    --font-sans:  'IBM Plex Sans', system-ui, sans-serif;
+    --font-mono:  'IBM Plex Mono', monospace;
+
+    /* Radius */
+    --radius-card:   8px;
+    --radius-btn:    6px;
+    --radius-input:  6px;
+    --radius-badge:  20px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  body {
+    background-color: var(--paper);
+    color: var(--ink);
+    margin: 0;
+    min-height: 100vh;
+  }
+
+  #root { min-height: 100vh; display: flex; flex-direction: column; }
+
+  h1, h2, h3 {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    letter-spacing: 0;
+    line-height: 1.25;
+    color: var(--ink);
+  }
+
+  code, pre {
+    font-family: var(--font-mono);
+    font-size: 13px;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  ::placeholder {
+    color: var(--ink-faint);
+    opacity: 1;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--primary) !important;
+    outline: 2px solid var(--bright);
+    outline-offset: 2px;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--bright);
+    outline-offset: 2px;
+  }
+
+  a, button {
+    transition: color 120ms ease, background-color 120ms ease,
+                border-color 120ms ease, opacity 120ms ease;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    a, button, * {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+}
+
+/* ── Motion: Page fade-through ───────────────────────────── */
+@keyframes pageFadeOut {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+
+@keyframes pageScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.page-exit {
+  animation: pageFadeOut 150ms cubic-bezier(0.4, 0, 1, 1) forwards;
+  transform-origin: center top;
+}
+
+.page-enter {
+  animation: pageScaleIn 300ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  transform-origin: center top;
+}
+
+/* ── Motion: Scroll reveal (24px up + slight scale, once at 30%) ── */
+.reveal-block {
+  opacity: 0;
+  transform: translateY(24px) scale(0.98);
+  transition: opacity 420ms cubic-bezier(0.16, 1, 0.3, 1),
+              transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-block.reveal-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-block {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ── Motion: Logo preloader ──────────────────────────────── */
+@keyframes logoTrace {
+  from { stroke-dashoffset: 280; }
+  to   { stroke-dashoffset: 0; }
+}
+
+@keyframes logoFill {
+  from { fill-opacity: 0; }
+  to   { fill-opacity: 1; }
+}
+
+@keyframes wordmarkFade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.preloader-stroke {
+  stroke-dasharray: 280;
+  stroke-dashoffset: 280;
+  animation: logoTrace 650ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.preloader-fill {
+  fill-opacity: 0;
+  animation: logoFill 320ms ease 580ms forwards;
+}
+
+.preloader-wordmark {
+  opacity: 0;
+  animation: wordmarkFade 350ms cubic-bezier(0.16, 1, 0.3, 1) 860ms forwards;
+}
+
+/* ── Motion: Shimmering skeleton + content fade-in ───────── */
+@keyframes shimmerSweep {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+@keyframes contentFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.skeleton-bone {
+  position: relative;
+  overflow: hidden;
+  background: var(--row-hover);
+  border-radius: 4px;
+}
+
+.skeleton-bone::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.65) 50%,
+    transparent 100%
+  );
+  animation: shimmerSweep 1.4s ease-in-out infinite;
+}
+
+.content-fade-in {
+  animation: contentFadeIn 260ms ease forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-bone::after {
+    animation: none !important;
+    display: none;
+  }
+  .content-fade-in {
+    animation: none !important;
+  }
+}
+
+/* ── Shared component styles ─────────────────────────────── */
+
+/* Filled primary button */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--primary);
+  color: #FFFFFF !important;
+  border: 2px solid var(--primary);
+  border-radius: var(--radius-btn);
+  padding: 9px 20px;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.btn-primary:hover {
+  background: var(--primary-dark);
+  border-color: var(--primary-dark);
+}
+
+/* Outlined secondary button */
+.btn-outlined {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  color: var(--primary) !important;
+  border: 1.5px solid var(--primary);
+  border-radius: var(--radius-btn);
+  padding: 9px 20px;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.btn-outlined:hover {
+  background: var(--row-hover);
+}
+
+/* Text-link button (plain underline actions) */
+.btn-link {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--primary);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  cursor: pointer;
+  text-decoration: underline;
+}
+.btn-link:hover { color: var(--primary-dark); }
+
+/* Badge/pill */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  background: var(--row-hover);
+  color: var(--primary);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  border-radius: var(--radius-badge);
+  padding: 2px 10px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.badge-success {
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+/* Card */
+.card {
+  background: var(--paper-raised);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-card);
+}
+
+/* Responsive detail two-col grid */
+@media (max-width: 680px) {
+  .responsive-detail-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* ── Lessons Search / Filter Bar ─────────────────────────── */
+.lessons-toolbar {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  padding: 16px 0;
+  margin-bottom: 20px;
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.lessons-toolbar-search {
+  min-width: 0;
+  width: 100%;
+}
+
+@media (min-width: 360px) {
+  .lessons-toolbar {
+    grid-template-columns: 1fr 1fr;
+  }
+  .lessons-toolbar-search {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 768px) {
+  .lessons-toolbar {
+    grid-template-columns: 1fr minmax(180px, 240px) minmax(160px, 200px);
+  }
+  .lessons-toolbar-search {
+    grid-column: auto;
+  }
+}
+
+.lessons-control-wrap {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.lessons-control {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 48px;
+  padding: 0 12px 0 40px;
+  border: 1px solid var(--hairline);
+  border-radius: 2px;
+  background: var(--paper-raised);
+  box-shadow: none;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--ink);
+}
+
+.lessons-control::placeholder {
+  color: var(--ink-muted);
+  opacity: 1;
+}
+
+.lessons-select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  padding-right: 36px;
+  cursor: pointer;
+}
+
+.lessons-control-icon-left {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--ink-muted);
+  pointer-events: none;
+}
+
+.lessons-control-icon-right {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--ink-muted);
+  pointer-events: none;
+}
+
+/* ── Page Container (1120px max, 24px desktop / 16px mobile) ── */
+.page-shell-container {
+  max-width: 1120px;
+  width: 100%;
+  margin: 0 auto;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+@media (min-width: 640px) {
+  .page-shell-container {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+}
+
+/* ── Responsive Card Grid (3 / 2 / 1) ────────────────────── */
+.card-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  align-items: stretch;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+@media (min-width: 640px) {
+  .card-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .card-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.card-grid > li {
+  display: flex;
+  min-width: 0;
+}
+
+/* ── Syllabus Card (Lessons & Levels) ────────────────────── */
+.syllabus-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background: #FFFFFF;
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(23, 32, 51, 0.06);
+  transition: border-color 120ms ease;
+}
+
+.syllabus-card:hover,
+.syllabus-card:focus-within {
+  border-color: var(--primary);
+}
+
+.syllabus-card-cover {
+  position: relative;
+  height: 96px;
+  background: var(--row-hover);
+  display: flex;
+  align-items: flex-end;
+  padding: 12px 16px;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+@media (min-width: 640px) {
+  .syllabus-card-cover {
+    height: 140px;
+    padding: 16px;
+  }
+}
+
+.syllabus-card-body {
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.syllabus-card-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin: 0 0 6px;
+}
+
+.syllabus-card-title {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.3;
+  margin: 0 0 8px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.syllabus-card-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.syllabus-card-desc {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  color: var(--ink-muted);
+  line-height: 1.5;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.syllabus-card-meta {
+  margin-top: auto;
+  padding-top: 16px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.syllabus-card-footer {
+  position: relative;
+  z-index: 2;
+  border-top: 1px solid var(--hairline);
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.syllabus-card-action {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.syllabus-card-action:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 639px) {
+  .syllabus-card-action {
+    min-height: 44px;
+  }
+}
+
+.syllabus-card-hover-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+@media (hover: hover) {
+  .syllabus-card-hover-actions {
+    opacity: 0;
+    transition: opacity 120ms ease;
+  }
+  .syllabus-card:hover .syllabus-card-hover-actions,
+  .syllabus-card:focus-within .syllabus-card-hover-actions {
+    opacity: 1;
+  }
+}
